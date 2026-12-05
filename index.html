@@ -787,7 +787,7 @@
   note      = {Poster presentation, submitted October 2026}
 }</textarea>
 
-    <!-- Interactive Scripts -->
+<!-- Interactive Scripts -->
     <script>
         // 1. Theme Toggle Logic (Dark mode default)
         const themeToggleBtn = document.getElementById('theme-toggle');
@@ -877,31 +877,33 @@
             });
         }
 
-        // 6. Alpha Centauri AB Eccentric Binary + Habitable Zones + H1 & C1 Orbiting Alpha Cen A
-        window.addEventListener('load', () => {
+        // 6. Clean Alpha Centauri AB Binary + Habitable Zones + Circular H1 & C1 Orbits
+        (function initAlphaCenAnimation() {
             const canvas = document.getElementById('starfield-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let width, height, stars = [];
+            let width = 0;
+            let height = 0;
+            let stars = [];
 
             function resize() {
-                width = canvas.width = canvas.offsetWidth;
-                height = canvas.height = canvas.offsetHeight;
+                const parent = canvas.parentElement;
+                width = canvas.width = parent ? parent.clientWidth : window.innerWidth;
+                height = canvas.height = parent ? parent.clientHeight : 540;
                 initStars();
             }
 
             function initStars() {
-                const count = Math.floor((width * height) / 9000);
+                const count = Math.max(40, Math.floor((width * height) / 8500));
                 stars = Array.from({ length: count }, () => ({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: Math.random() * 1.4 + 0.3,
-                    alpha: Math.random() * 0.7 + 0.2,
+                    r: Math.random() * 1.5 + 0.4,
+                    alpha: Math.random() * 0.7 + 0.25,
                     phase: Math.random() * Math.PI * 2
                 }));
             }
 
-            // Solve Kepler's Equation M = E - e*sin(E) for eccentric anomaly E
             function solveKepler(M, e) {
                 let E = M;
                 for (let i = 0; i < 6; i++) {
@@ -910,39 +912,63 @@
                 return E;
             }
 
+            function drawAnnulus(x, y, innerR, outerR, fillStyle, strokeStyle) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(x, y, outerR, 0, Math.PI * 2, false);
+                ctx.arc(x, y, innerR, 0, Math.PI * 2, true);
+                ctx.fillStyle = fillStyle;
+                ctx.fill('evenodd');
+
+                ctx.beginPath();
+                ctx.arc(x, y, outerR, 0, Math.PI * 2);
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(x, y, innerR, 0, Math.PI * 2);
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+                ctx.restore();
+            }
+
             let t = 0;
             function animate() {
+                if (width === 0 || height === 0) {
+                    resize();
+                }
+
                 ctx.clearRect(0, 0, width, height);
                 const isDark = htmlEl.classList.contains('dark');
                 t += 0.012;
 
-                // Subtle background starfield
+                // Background starfield
                 for (const s of stars) {
                     const twinkle = s.alpha + Math.sin(t * 1.2 + s.phase) * 0.2;
                     ctx.beginPath();
                     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                     ctx.fillStyle = isDark
-                        ? `rgba(186, 230, 253, ${Math.max(0.1, twinkle)})`
-                        : `rgba(14, 116, 144, ${Math.max(0.08, twinkle * 0.35)})`;
+                        ? `rgba(186, 230, 253, ${Math.max(0.12, twinkle)})`
+                        : `rgba(14, 116, 144, ${Math.max(0.1, twinkle * 0.4)})`;
                     ctx.fill();
                 }
 
-                // Alpha Centauri AB Binary Orbit & Planet Candidates H1 and C1
-                if (width >= 768) {
-                    const scale = Math.min(width / 1280, height / 560, 1.12);
-                    const focusX = width * 0.79;
+                // Alpha Centauri AB Binary Orbit & Circular Planet Candidates (C1 & H1)
+                if (width >= 640) {
+                    const scale = Math.min(width / 1280, height / 520, 1.15);
+                    const focusX = width * 0.80;
                     const focusY = height * 0.50;
 
-                    // Binary orbital parameters modeled on paper figure (a = 23.6 AU, e = 0.52)
                     const e = 0.52;
                     const aRel = 165 * scale;
                     const bRel = aRel * Math.sqrt(1 - e * e);
                     const cRel = aRel * e;
-                    const tilt = -0.34; // Inclined sky projection orientation
+                    const tilt = -0.34;
                     const cosT = Math.cos(tilt);
                     const sinT = Math.sin(tilt);
 
-                    // Barycenter mass ratio (M_A ~ 1.1 M_sun, M_B ~ 0.91 M_sun)
                     const fracA = 0.45;
                     const fracB = 0.55;
 
@@ -953,71 +979,47 @@
                         };
                     }
 
-                    // Mean anomaly -> Eccentric anomaly (slow binary orbital motion)
                     const M_bin = (t * 0.14 + 2.35) % (Math.PI * 2);
                     const E_bin = solveKepler(M_bin, e);
 
-                    // Relative vector from A to B in orbital plane (periapsis at +x)
                     const xRel = aRel * (Math.cos(E_bin) - e);
                     const yRel = bRel * Math.sin(E_bin);
 
                     const posA = relToScreen(-fracA * xRel, -fracA * yRel);
                     const posB = relToScreen(fracB * xRel, fracB * yRel);
 
-                    // Draw relative orbital path & Periastron/Apastron markers
+                    // Binary orbital path
                     const ellipseCenter = relToScreen(-cRel * fracB, 0);
                     ctx.save();
                     ctx.translate(ellipseCenter.x, ellipseCenter.y);
                     ctx.rotate(tilt);
                     ctx.beginPath();
                     ctx.ellipse(0, 0, aRel * fracB, bRel * fracB, 0, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(71, 85, 105, 0.22)';
+                    ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.25)' : 'rgba(71, 85, 105, 0.25)';
                     ctx.lineWidth = 1.5;
                     ctx.stroke();
                     ctx.restore();
 
-                    // Periastron (11.3 AU) & Apastron (35.7 AU) reference nodes
-                    const periPt = relToScreen((aRel - cRel) * fracB, 0);
-                    const apoPt = relToScreen((-aRel - cRel) * fracB, 0);
-
-                    ctx.font = `500 ${Math.max(9, Math.round(10 * scale))}px "JetBrains Mono", monospace`;
-                    ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.72)' : 'rgba(2, 132, 199, 0.8)';
-                    ctx.beginPath();
-                    ctx.arc(periPt.x, periPt.y, 2.5, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillText('Periastron 11.3 AU', periPt.x + 6, periPt.y + 3);
-
-                    ctx.beginPath();
-                    ctx.arc(apoPt.x, apoPt.y, 2.5, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.fillText('Apastron 35.7 AU', apoPt.x - 96 * scale, apoPt.y - 6);
-
-                    // --- ALPHA CENTAURI B (K1V, HZ: 0.5–1.3 AU, Max Stable ~3.8 AU) ---
+                    // --- ALPHA CENTAURI B ---
                     const stabRadiusB = 34 * scale;
                     const hzOuterB = 22 * scale;
                     const hzInnerB = 11 * scale;
 
-                    // Max stable orbit dashed ring (~3.8 AU)
                     ctx.save();
                     ctx.setLineDash([3, 3]);
                     ctx.beginPath();
                     ctx.arc(posB.x, posB.y, stabRadiusB, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.35)' : 'rgba(30, 41, 59, 0.35)';
+                    ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.38)' : 'rgba(30, 41, 59, 0.38)';
                     ctx.lineWidth = 1.1;
                     ctx.stroke();
                     ctx.restore();
 
-                    // Alpha Cen B Habitable Zone annulus (orange)
-                    ctx.beginPath();
-                    ctx.arc(posB.x, posB.y, hzOuterB, 0, Math.PI * 2);
-                    ctx.arc(posB.x, posB.y, hzInnerB, 0, Math.PI * 2, true);
-                    ctx.fillStyle = isDark ? 'rgba(249, 115, 22, 0.25)' : 'rgba(249, 115, 22, 0.22)';
-                    ctx.fill();
-                    ctx.strokeStyle = isDark ? 'rgba(251, 146, 60, 0.55)' : 'rgba(234, 88, 12, 0.55)';
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
+                    drawAnnulus(
+                        posB.x, posB.y, hzInnerB, hzOuterB,
+                        isDark ? 'rgba(249, 115, 22, 0.26)' : 'rgba(249, 115, 22, 0.22)',
+                        isDark ? 'rgba(251, 146, 60, 0.6)' : 'rgba(234, 88, 12, 0.55)'
+                    );
 
-                    // Alpha Cen B core glow
                     const gradB = ctx.createRadialGradient(posB.x, posB.y, 0, posB.x, posB.y, 11 * scale);
                     gradB.addColorStop(0, '#fff7ed');
                     gradB.addColorStop(0.45, '#fb923c');
@@ -1027,36 +1029,26 @@
                     ctx.arc(posB.x, posB.y, 11 * scale, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Alpha Cen B label
-                    ctx.fillStyle = isDark ? 'rgba(253, 186, 116, 0.88)' : 'rgba(194, 65, 12, 0.9)';
-                    ctx.fillText('α Cen B (HZ: 0.5–1.3 AU)', posB.x + stabRadiusB + 6, posB.y + 3);
-
-                    // --- ALPHA CENTAURI A (G2V, HZ: 0.9–2.2 AU, Max Stable ~3.8 AU) ---
+                    // --- ALPHA CENTAURI A ---
                     const stabRadiusA = 48 * scale;
                     const hzOuterA = 35 * scale;
                     const hzInnerA = 16 * scale;
 
-                    // Max stable orbit dashed ring (~3.8 AU)
                     ctx.save();
                     ctx.setLineDash([3, 3]);
                     ctx.beginPath();
                     ctx.arc(posA.x, posA.y, stabRadiusA, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.42)' : 'rgba(30, 41, 59, 0.42)';
+                    ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(30, 41, 59, 0.42)';
                     ctx.lineWidth = 1.2;
                     ctx.stroke();
                     ctx.restore();
 
-                    // Alpha Cen A Habitable Zone annulus (warm gold/yellow)
-                    ctx.beginPath();
-                    ctx.arc(posA.x, posA.y, hzOuterA, 0, Math.PI * 2);
-                    ctx.arc(posA.x, posA.y, hzInnerA, 0, Math.PI * 2, true);
-                    ctx.fillStyle = isDark ? 'rgba(250, 204, 21, 0.22)' : 'rgba(234, 179, 8, 0.24)';
-                    ctx.fill();
-                    ctx.strokeStyle = isDark ? 'rgba(253, 224, 71, 0.55)' : 'rgba(202, 138, 4, 0.55)';
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
+                    drawAnnulus(
+                        posA.x, posA.y, hzInnerA, hzOuterA,
+                        isDark ? 'rgba(250, 204, 21, 0.24)' : 'rgba(234, 179, 8, 0.24)',
+                        isDark ? 'rgba(253, 224, 71, 0.6)' : 'rgba(202, 138, 4, 0.55)'
+                    );
 
-                    // Alpha Cen A central star glow
                     const gradA = ctx.createRadialGradient(posA.x, posA.y, 0, posA.x, posA.y, 15 * scale);
                     gradA.addColorStop(0, '#ffffff');
                     gradA.addColorStop(0.4, '#fde047');
@@ -1066,52 +1058,40 @@
                     ctx.arc(posA.x, posA.y, 15 * scale, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // --- PLANET CANDIDATES H1 & C1 ORBITING ALPHA CEN A ---
-                    // C1 / Alpha Centauri Ab (~1.1 AU semi-major axis)
+                    // --- PLANET CANDIDATES C1 & H1 (CIRCULAR ORBITS, SAME DIRECTION) ---
+                    // C1 (Inner circular orbit)
                     const rC1 = 21 * scale;
-                    const angleC1 = t * 1.15;
+                    const angleC1 = -t * 1.15;
                     const c1X = posA.x + Math.cos(angleC1) * rC1;
-                    const c1Y = posA.y + Math.sin(angleC1) * rC1 * 0.88;
+                    const c1Y = posA.y + Math.sin(angleC1) * rC1;
 
-                    // Thin orbit guide for C1
                     ctx.beginPath();
-                    ctx.ellipse(posA.x, posA.y, rC1, rC1 * 0.88, 0, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(192, 132, 252, 0.35)' : 'rgba(126, 34, 206, 0.28)';
-                    ctx.lineWidth = 0.9;
+                    ctx.arc(posA.x, posA.y, rC1, 0, Math.PI * 2);
+                    ctx.strokeStyle = isDark ? 'rgba(192, 132, 252, 0.4)' : 'rgba(126, 34, 206, 0.32)';
+                    ctx.lineWidth = 1;
                     ctx.stroke();
 
-                    // C1 Marker & Label
                     ctx.beginPath();
-                    ctx.arc(c1X, c1Y, 3.2 * scale, 0, Math.PI * 2);
+                    ctx.arc(c1X, c1Y, 3.3 * scale, 0, Math.PI * 2);
                     ctx.fillStyle = isDark ? '#c084fc' : '#7e22ce';
                     ctx.fill();
-                    ctx.fillStyle = isDark ? '#e9d5ff' : '#581c87';
-                    ctx.fillText('C1 (~1.1 AU)', c1X + 6, c1Y + 4);
 
-                    // H1 Candidate (within Alpha Cen A Habitable Zone)
+                    // H1 (Outer circular orbit, same direction, slightly slower Keplerian speed)
                     const rH1 = 29 * scale;
-                    const angleH1 = -t * 0.82 + 1.1;
+                    const angleH1 = -t * 0.72 + 2.1;
                     const h1X = posA.x + Math.cos(angleH1) * rH1;
-                    const h1Y = posA.y + Math.sin(angleH1) * rH1 * 0.88;
+                    const h1Y = posA.y + Math.sin(angleH1) * rH1;
 
-                    // Thin orbit guide for H1
                     ctx.beginPath();
-                    ctx.ellipse(posA.x, posA.y, rH1, rH1 * 0.88, 0, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.32)' : 'rgba(2, 132, 199, 0.25)';
-                    ctx.lineWidth = 0.9;
+                    ctx.arc(posA.x, posA.y, rH1, 0, Math.PI * 2);
+                    ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.38)' : 'rgba(2, 132, 199, 0.3)';
+                    ctx.lineWidth = 1;
                     ctx.stroke();
 
-                    // H1 Marker & Label
                     ctx.beginPath();
-                    ctx.arc(h1X, h1Y, 3.2 * scale, 0, Math.PI * 2);
+                    ctx.arc(h1X, h1Y, 3.3 * scale, 0, Math.PI * 2);
                     ctx.fillStyle = isDark ? '#38bdf8' : '#0284c7';
                     ctx.fill();
-                    ctx.fillStyle = isDark ? '#bae6fd' : '#0c4a6e';
-                    ctx.fillText('H1', h1X + 6, h1Y - 3);
-
-                    // Alpha Cen A Label
-                    ctx.fillStyle = isDark ? 'rgba(254, 240, 138, 0.9)' : 'rgba(161, 98, 7, 0.92)';
-                    ctx.fillText('α Cen A (HZ: 0.9–2.2 AU)', posA.x - 52 * scale, posA.y + stabRadiusA + 14);
                 }
 
                 requestAnimationFrame(animate);
@@ -1120,7 +1100,7 @@
             window.addEventListener('resize', resize);
             resize();
             animate();
-        });
+        })();
     </script>
 </body>
 </html>
