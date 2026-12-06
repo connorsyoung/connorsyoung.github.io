@@ -165,7 +165,7 @@
                 
                 <!-- Left Column: Profile Picture (Mirrors Orbital Diagram on Right) -->
                 <div class="lg:col-span-3 flex justify-center lg:justify-start">
-                    <img src="profile.jpg" alt="Connor S. Young" class="w-48 h-60 sm:w-56 sm:h-72 lg:w-60 lg:h-76 rounded-2xl object-cover object-top border-2 border-sky-500/40 shadow-2xl shadow-sky-500/15">
+                    <img src="profile.jpg" alt="Connor S. Young" class="w-56 h-72 sm:w-64 sm:h-80 lg:w-72 lg:h-96 rounded-2xl object-cover object-top border-2 border-sky-500/40 shadow-2xl shadow-sky-500/15">
                 </div>
 
                 <!-- Center Column: Name, Affiliation, Bio & Action Links -->
@@ -989,14 +989,20 @@
                 }
 
                     // Alpha Centauri AB Binary Orbit & Circular Planet Candidates (C1 & H1)
-                    const isMobile = width < 768;
-                    const scale = isMobile
-                        ? Math.max(0.45, width / 760)
-                        : Math.min(width / 1280, height / 520, 1.15);
-                    const focusX = isMobile ? width * 0.74 : width * 0.86;
-                    const focusY = isMobile ? height * 0.16 : height * 0.50;
+                    const isPortraitMobile = width < 768 && height > width;
+                    const isLandscapeMobile = width < 900 && width >= height;
+                    const scale = isPortraitMobile
+                        ? Math.max(0.55, width / 620)
+                        : isLandscapeMobile
+                            ? Math.max(0.5, width / 950)
+                            : Math.min(width / 1280, height / 520, 1.15);
+                    const focusX = isPortraitMobile
+                        ? width * 0.52
+                        : width * 0.86;
+                    const focusY = isPortraitMobile
+                        ? height * 0.89
+                        : height * 0.50;
                     {
-
                     const e = 0.52;
                     const aRel = 165 * scale;
                     const bRel = aRel * Math.sqrt(1 - e * e);
