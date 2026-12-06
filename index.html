@@ -154,7 +154,7 @@
         </div>
     </header>
 
- <!-- Hero / About Section -->
+    <!-- Hero / About Section -->
     <section id="about" class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
         <!-- Interactive Starfield & Alpha Centauri AB + H1/C1 Orbital System Canvas -->
         <canvas id="starfield-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-90 dark:opacity-100"></canvas>
@@ -362,25 +362,6 @@
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                 Copy BibTeX
                             </button>
-                        </div>
-                    </div>
-
-                    <!-- Collapsible Work-in-Progress Summary (Confidential Draft Safe) -->
-                        <div id="wip-abstract" class="hidden mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">
-                                    Confidential Work-in-Progress Overview &bull; Draft Subject to Change
-                                </span>
-                                <span class="font-mono text-xs text-slate-500">Authors: C. Young &amp; K. Wagner (Univ. of Arizona)</span>
-                            </div>
-                            <p class="leading-relaxed">
-                                Re-evaluates the 2019 VLT/NEAR mid-infrared ($9.8\text{–}12.4\,\mu\text{m}$) direct imaging dataset of Alpha Centauri A using Principal Component Analysis / Karhunen-Loève Image Projection (<span class="font-mono text-xs">PCA/KLIP</span>) compared against the original Classical Chop Subtraction (<span class="font-mono text-xs">CCS</span>) pipeline.
-                            </p>
-                            <ul class="space-y-1.5 text-xs sm:text-sm pl-1">
-                                <li class="flex items-start gap-2"><span class="text-sky-500">&#9656;</span><span><strong class="text-slate-900 dark:text-white">Sensitivity Gains:</strong> Injection-recovery contrast curves show PCA/KLIP improves sensitivity over CCS across key habitable-zone separations ($0.3''\text{–}1.0''$ and $1.0''\text{–}1.5''$ depending on $k_{\text{klip}}$ and $n_{\text{ref}}$ tuning).</span></li>
-                                <li class="flex items-start gap-2"><span class="text-sky-500">&#9656;</span><span><strong class="text-slate-900 dark:text-white">Candidate C1 Radius Constraints:</strong> Models C1's mid-IR thermal emission across warm ($T_{\text{mean}}/T_{\text{eq}} = 1.5$) and cold ($1.1$) regimes, constraining its radius to $\sim 0.35\text{–}1.025\,R_J$ ($3.9\text{–}11.5\,R_\oplus$).</span></li>
-                                <li class="flex items-start gap-2"><span class="text-sky-500">&#9656;</span><span><strong class="text-slate-900 dark:text-white">Second Candidate (H1):</strong> Identifies a persistent second point-like source (H1 at $\sim 0.77''$, PA $291^\circ$, up to $\text{S/N} = 6.3$ with an updated persistence block) across multi-night subsets.</span></li>
-                            </ul>
                         </div>
                     </div>
                 </div>
@@ -820,7 +801,7 @@
   note      = {Poster presentation, submitted October 2026}
 }</textarea>
 
-<!-- Interactive Scripts -->
+    <!-- Interactive Scripts -->
     <script>
         // 1. Theme Toggle Logic (Dark mode default)
         const themeToggleBtn = document.getElementById('theme-toggle');
@@ -988,164 +969,152 @@
                     ctx.fill();
                 }
 
-                    // Alpha Centauri AB Binary Orbit & Circular Planet Candidates (C1 & H1)
-                    const isPortraitMobile = width < 768 && height > width;
-                    const isLandscapeMobile = width < 900 && width >= height;
-                    const scale = isPortraitMobile
-                        ? Math.max(0.48, width / 680)
-                        : isLandscapeMobile
-                            ? Math.max(0.5, width / 950)
-                            : Math.min(width / 1280, height / 520, 1.15);
-                    const focusX = isPortraitMobile
-                        ? width * 0.52
-                        : width * 0.86;
-                    const focusY = isPortraitMobile
-                        ? height * 0.87
-                        : height * 0.50;
-                        const scale = isPortraitMobile
-                        ? Math.max(0.48, width / 680)
-                        : isLandscapeMobile
+                // Alpha Centauri AB Binary Orbit & Circular Planet Candidates (C1 & H1)
+                const isPortraitMobile = width < 768 && height > width;
+                const isLandscapeMobile = width < 900 && width >= height;
+                const scale = isPortraitMobile
+                    ? Math.max(0.48, width / 680)
+                    : isLandscapeMobile
                         ? Math.max(0.5, width / 950)
                         : Math.min(width / 1280, height / 520, 1.15);
-                    const focusX = isPortraitMobile
-                        ? width * 0.52
-                        : width * 0.86;
-                    const focusY = isPortraitMobile
-                        ? height * 0.87
-                        : height * 0.50;
-                    {
-                    const e = 0.52;
-                    const aRel = 165 * scale;
-                    const bRel = aRel * Math.sqrt(1 - e * e);
-                    const cRel = aRel * e;
-                    const tilt = -0.34;
-                    const cosT = Math.cos(tilt);
-                    const sinT = Math.sin(tilt);
+                const focusX = isPortraitMobile
+                    ? width * 0.52
+                    : width * 0.86;
+                const focusY = isPortraitMobile
+                    ? height * 0.87
+                    : height * 0.50;
 
-                    const fracA = 0.45;
-                    const fracB = 0.55;
+                const e = 0.52;
+                const aRel = 165 * scale;
+                const bRel = aRel * Math.sqrt(1 - e * e);
+                const cRel = aRel * e;
+                const tilt = -0.34;
+                const cosT = Math.cos(tilt);
+                const sinT = Math.sin(tilt);
 
-                    function relToScreen(xOrb, yOrb) {
-                        return {
-                            x: focusX + (xOrb * cosT - yOrb * sinT),
-                            y: focusY + (xOrb * sinT + yOrb * cosT)
-                        };
-                    }
+                const fracA = 0.45;
+                const fracB = 0.55;
 
-                    const M_bin = (t * 0.14 + 2.35) % (Math.PI * 2);
-                    const E_bin = solveKepler(M_bin, e);
-
-                    const xRel = aRel * (Math.cos(E_bin) - e);
-                    const yRel = bRel * Math.sin(E_bin);
-
-                    const posA = relToScreen(-fracA * xRel, -fracA * yRel);
-                    const posB = relToScreen(fracB * xRel, fracB * yRel);
-
-                    // Binary orbital path
-                    const ellipseCenter = relToScreen(-cRel * fracB, 0);
-                    ctx.save();
-                    ctx.translate(ellipseCenter.x, ellipseCenter.y);
-                    ctx.rotate(tilt);
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, aRel * fracB, bRel * fracB, 0, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.25)' : 'rgba(71, 85, 105, 0.25)';
-                    ctx.lineWidth = 1.5;
-                    ctx.stroke();
-                    ctx.restore();
-
-                    // --- ALPHA CENTAURI B ---
-                    const stabRadiusB = 34 * scale;
-                    const hzOuterB = 22 * scale;
-                    const hzInnerB = 11 * scale;
-
-                    ctx.save();
-                    ctx.setLineDash([3, 3]);
-                    ctx.beginPath();
-                    ctx.arc(posB.x, posB.y, stabRadiusB, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.38)' : 'rgba(30, 41, 59, 0.38)';
-                    ctx.lineWidth = 1.1;
-                    ctx.stroke();
-                    ctx.restore();
-
-                    drawAnnulus(
-                        posB.x, posB.y, hzInnerB, hzOuterB,
-                        isDark ? 'rgba(249, 115, 22, 0.26)' : 'rgba(249, 115, 22, 0.22)',
-                        isDark ? 'rgba(251, 146, 60, 0.6)' : 'rgba(234, 88, 12, 0.55)'
-                    );
-
-                    const gradB = ctx.createRadialGradient(posB.x, posB.y, 0, posB.x, posB.y, 11 * scale);
-                    gradB.addColorStop(0, '#fff7ed');
-                    gradB.addColorStop(0.45, '#fb923c');
-                    gradB.addColorStop(1, 'rgba(251, 146, 60, 0)');
-                    ctx.fillStyle = gradB;
-                    ctx.beginPath();
-                    ctx.arc(posB.x, posB.y, 11 * scale, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // --- ALPHA CENTAURI A ---
-                    const stabRadiusA = 48 * scale;
-                    const hzOuterA = 35 * scale;
-                    const hzInnerA = 16 * scale;
-
-                    ctx.save();
-                    ctx.setLineDash([3, 3]);
-                    ctx.beginPath();
-                    ctx.arc(posA.x, posA.y, stabRadiusA, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(30, 41, 59, 0.42)';
-                    ctx.lineWidth = 1.2;
-                    ctx.stroke();
-                    ctx.restore();
-
-                    drawAnnulus(
-                        posA.x, posA.y, hzInnerA, hzOuterA,
-                        isDark ? 'rgba(250, 204, 21, 0.24)' : 'rgba(234, 179, 8, 0.24)',
-                        isDark ? 'rgba(253, 224, 71, 0.6)' : 'rgba(202, 138, 4, 0.55)'
-                    );
-
-                    const gradA = ctx.createRadialGradient(posA.x, posA.y, 0, posA.x, posA.y, 15 * scale);
-                    gradA.addColorStop(0, '#ffffff');
-                    gradA.addColorStop(0.4, '#fde047');
-                    gradA.addColorStop(1, 'rgba(253, 224, 71, 0)');
-                    ctx.fillStyle = gradA;
-                    ctx.beginPath();
-                    ctx.arc(posA.x, posA.y, 15 * scale, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    // --- PLANET CANDIDATES C1 & H1 (CIRCULAR ORBITS, SAME DIRECTION) ---
-                    // C1 (Inner circular orbit)
-                    const rC1 = 21 * scale;
-                    const angleC1 = -t * 1.15;
-                    const c1X = posA.x + Math.cos(angleC1) * rC1;
-                    const c1Y = posA.y + Math.sin(angleC1) * rC1;
-
-                    ctx.beginPath();
-                    ctx.arc(posA.x, posA.y, rC1, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(192, 132, 252, 0.4)' : 'rgba(126, 34, 206, 0.32)';
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-
-                    ctx.beginPath();
-                    ctx.arc(c1X, c1Y, 3.3 * scale, 0, Math.PI * 2);
-                    ctx.fillStyle = isDark ? '#c084fc' : '#7e22ce';
-                    ctx.fill();
-
-                    // H1 (Outer circular orbit, same direction, slightly slower Keplerian speed)
-                    const rH1 = 29 * scale;
-                    const angleH1 = -t * 0.72 + 2.1;
-                    const h1X = posA.x + Math.cos(angleH1) * rH1;
-                    const h1Y = posA.y + Math.sin(angleH1) * rH1;
-
-                    ctx.beginPath();
-                    ctx.arc(posA.x, posA.y, rH1, 0, Math.PI * 2);
-                    ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.38)' : 'rgba(2, 132, 199, 0.3)';
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-
-                    ctx.beginPath();
-                    ctx.arc(h1X, h1Y, 3.3 * scale, 0, Math.PI * 2);
-                    ctx.fillStyle = isDark ? '#38bdf8' : '#0284c7';
-                    ctx.fill();
+                function relToScreen(xOrb, yOrb) {
+                    return {
+                        x: focusX + (xOrb * cosT - yOrb * sinT),
+                        y: focusY + (xOrb * sinT + yOrb * cosT)
+                    };
                 }
+
+                const M_bin = (t * 0.14 + 2.35) % (Math.PI * 2);
+                const E_bin = solveKepler(M_bin, e);
+
+                const xRel = aRel * (Math.cos(E_bin) - e);
+                const yRel = bRel * Math.sin(E_bin);
+
+                const posA = relToScreen(-fracA * xRel, -fracA * yRel);
+                const posB = relToScreen(fracB * xRel, fracB * yRel);
+
+                // Binary orbital path
+                const ellipseCenter = relToScreen(-cRel * fracB, 0);
+                ctx.save();
+                ctx.translate(ellipseCenter.x, ellipseCenter.y);
+                ctx.rotate(tilt);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, aRel * fracB, bRel * fracB, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.25)' : 'rgba(71, 85, 105, 0.25)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                ctx.restore();
+
+                // --- ALPHA CENTAURI B ---
+                const stabRadiusB = 34 * scale;
+                const hzOuterB = 22 * scale;
+                const hzInnerB = 11 * scale;
+
+                ctx.save();
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.arc(posB.x, posB.y, stabRadiusB, 0, Math.PI * 2);
+                ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.38)' : 'rgba(30, 41, 59, 0.38)';
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+                ctx.restore();
+
+                drawAnnulus(
+                    posB.x, posB.y, hzInnerB, hzOuterB,
+                    isDark ? 'rgba(249, 115, 22, 0.26)' : 'rgba(249, 115, 22, 0.22)',
+                    isDark ? 'rgba(251, 146, 60, 0.6)' : 'rgba(234, 88, 12, 0.55)'
+                );
+
+                const gradB = ctx.createRadialGradient(posB.x, posB.y, 0, posB.x, posB.y, 11 * scale);
+                gradB.addColorStop(0, '#fff7ed');
+                gradB.addColorStop(0.45, '#fb923c');
+                gradB.addColorStop(1, 'rgba(251, 146, 60, 0)');
+                ctx.fillStyle = gradB;
+                ctx.beginPath();
+                ctx.arc(posB.x, posB.y, 11 * scale, 0, Math.PI * 2);
+                ctx.fill();
+
+                // --- ALPHA CENTAURI A ---
+                const stabRadiusA = 48 * scale;
+                const hzOuterA = 35 * scale;
+                const hzInnerA = 16 * scale;
+
+                ctx.save();
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.arc(posA.x, posA.y, stabRadiusA, 0, Math.PI * 2);
+                ctx.strokeStyle = isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(30, 41, 59, 0.42)';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                ctx.restore();
+
+                drawAnnulus(
+                    posA.x, posA.y, hzInnerA, hzOuterA,
+                    isDark ? 'rgba(250, 204, 21, 0.24)' : 'rgba(234, 179, 8, 0.24)',
+                    isDark ? 'rgba(253, 224, 71, 0.6)' : 'rgba(202, 138, 4, 0.55)'
+                );
+
+                const gradA = ctx.createRadialGradient(posA.x, posA.y, 0, posA.x, posA.y, 15 * scale);
+                gradA.addColorStop(0, '#ffffff');
+                gradA.addColorStop(0.4, '#fde047');
+                gradA.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                ctx.fillStyle = gradA;
+                ctx.beginPath();
+                ctx.arc(posA.x, posA.y, 15 * scale, 0, Math.PI * 2);
+                ctx.fill();
+
+                // --- PLANET CANDIDATES C1 & H1 (CIRCULAR ORBITS, SAME DIRECTION) ---
+                // C1 (Inner circular orbit)
+                const rC1 = 21 * scale;
+                const angleC1 = -t * 1.15;
+                const c1X = posA.x + Math.cos(angleC1) * rC1;
+                const c1Y = posA.y + Math.sin(angleC1) * rC1;
+
+                ctx.beginPath();
+                ctx.arc(posA.x, posA.y, rC1, 0, Math.PI * 2);
+                ctx.strokeStyle = isDark ? 'rgba(192, 132, 252, 0.4)' : 'rgba(126, 34, 206, 0.32)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(c1X, c1Y, 3.3 * scale, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? '#c084fc' : '#7e22ce';
+                ctx.fill();
+
+                // H1 (Outer circular orbit, same direction, slightly slower Keplerian speed)
+                const rH1 = 29 * scale;
+                const angleH1 = -t * 0.72 + 2.1;
+                const h1X = posA.x + Math.cos(angleH1) * rH1;
+                const h1Y = posA.y + Math.sin(angleH1) * rH1;
+
+                ctx.beginPath();
+                ctx.arc(posA.x, posA.y, rH1, 0, Math.PI * 2);
+                ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.38)' : 'rgba(2, 132, 199, 0.3)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(h1X, h1Y, 3.3 * scale, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? '#38bdf8' : '#0284c7';
+                ctx.fill();
 
                 requestAnimationFrame(animate);
             }
