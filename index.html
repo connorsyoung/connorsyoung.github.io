@@ -104,6 +104,7 @@
                 <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
                     <a href="#about" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">About</a>
                     <a href="#research" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Research</a>
+                    <a href="#projects" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Projects</a>
                     <a href="#publications" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Publications</a>
                     <a href="#education" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Education</a>
                     <a href="#honors" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Honors &amp; Leadership</a>
@@ -145,6 +146,7 @@
         <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-cosmic-900 px-4 py-3 space-y-2">
             <a href="#about" class="block py-2 text-sm font-medium hover:text-sky-500">About</a>
             <a href="#research" class="block py-2 text-sm font-medium hover:text-sky-500">Research &amp; Observing</a>
+            <a href="#projects" class="block py-2 text-sm font-medium hover:text-sky-500">Projects</a>
             <a href="#publications" class="block py-2 text-sm font-medium hover:text-sky-500">Publications</a>
             <a href="#education" class="block py-2 text-sm font-medium hover:text-sky-500">Education &amp; Coursework</a>
             <a href="#honors" class="block py-2 text-sm font-medium hover:text-sky-500">Honors &amp; Leadership</a>
@@ -322,13 +324,16 @@
                     <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 font-mono text-xs text-slate-700 dark:text-slate-300">Observational Astronomy</span>
                 </div>
             </article>
-            
-<!-- Selected Coursework Projects (Placed directly beneath Research & Observing cards) -->
-        <div class="mt-14 pt-12 border-t border-slate-200 dark:border-slate-800/80">
+        </div> <!-- closes Research 2-column grid -->
+    </section> <!-- closes #research section -->
+
+ <!-- Selected Academic Projects Section -->
+    <section id="projects" class="pb-16 sm:pb-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+        <div class="pt-12 border-t border-slate-200 dark:border-slate-800/80">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
                 <div>
                     <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-1">Selected Academic Projects</p>
-                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ASTR 302 &amp; PHYS 305 Final Projects</h3>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ASTR 302 &amp; PHYS 305 Final Projects</h2>
                 </div>
                 <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Observational Photometry &bull; Computational Physics</span>
             </div>
@@ -380,7 +385,7 @@
                     </div>
                 </article>
 
-               <!-- PHYS 305 Final Project Card -->
+                <!-- PHYS 305 Final Project Card -->
                 <article class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-cosmic-900/70 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm glass-card flex flex-col justify-between">
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -412,7 +417,7 @@
                             </li>
                         </ul>
 
-                        <!-- Embedded Animated WebP Preview -->
+                        <!-- Embedded Animated GIF Preview -->
                         <div class="mb-6 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white">
                             <img src="solar_system_fixed.gif" alt="2D animation of the inner and outer Solar System showing 8 planets and 5 major asteroids" class="w-full h-auto block" loading="lazy">
                             <p class="px-3 py-2 text-[11px] font-mono text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-700 text-center">
@@ -433,7 +438,8 @@
                         </a>
                     </div>
                 </article>
-        </div>   
+            </div>
+        </div>
     </section>
 
     <!-- Publications & Presentations -->
@@ -680,6 +686,17 @@
                         Awards &amp; Distinctions
                     </h3>
 
+                    <div class="p-5 rounded-2xl bg-white dark:bg-cosmic-900 border border-slate-200 dark:border-slate-800">
+                        <div class="flex justify-between items-start gap-2 mb-1">
+                            <h4 class="font-display font-bold text-slate-900 dark:text-white">Dean's List &amp; Dean's List with Distinction</h4>
+                            <span class="font-mono text-xs text-amber-600 dark:text-amber-400 shrink-0">2024 – 2026</span>
+                        </div>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">The University of Arizona</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Awarded <strong class="text-slate-900 dark:text-white">Dean's List with Distinction</strong> for Summer 2024, and <strong class="text-slate-900 dark:text-white">Dean's List</strong> for Spring 2026 and Fall 2026.
+                        </p>
+                    </div>
+                    
                     <div class="p-5 rounded-2xl bg-white dark:bg-cosmic-900 border border-slate-200 dark:border-slate-800">
                         <div class="flex justify-between items-start gap-2 mb-1">
                             <h4 class="font-display font-bold text-slate-900 dark:text-white">Wildcat Excellence Award</h4>
