@@ -208,6 +208,7 @@
                     <div class="flex flex-wrap items-center gap-3">
                         <a href="#research" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm shadow-lg shadow-sky-500/20 transition-all">
                             Explore Research
+                            
                         </a>
                         <a href="#publications" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-slate-800 dark:text-slate-200 font-medium text-sm transition-all">
                             Publications &amp; AAS 249
@@ -321,7 +322,118 @@
                     <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 font-mono text-xs text-slate-700 dark:text-slate-300">Observational Astronomy</span>
                 </div>
             </article>
-        </div>
+            
+<!-- Selected Coursework Projects (Placed directly beneath Research & Observing cards) -->
+        <div class="mt-14 pt-12 border-t border-slate-200 dark:border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-1">Selected Academic Projects</p>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">ASTR 302 &amp; PHYS 305 Final Projects</h3>
+                </div>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Observational Photometry &bull; Computational Physics</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- ASTR 302 Final Project Card -->
+                <article class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-cosmic-900/70 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm glass-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                                ASTR 302 &bull; Final Project
+                            </span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Dec 2026</span>
+                        </div>
+
+                        <h4 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1">
+                            Triangle Project: M33 Distance via Cepheid Variables
+                        </h4>
+                        <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400 mb-4">
+                            Bok 90-inch (2.3 m) Telescope &bull; 90Prime Wide-Field Imager
+                        </p>
+
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            Measured the distance to the Triangulum Galaxy (M33) using multi-epoch Sloan <em>g</em> and <em>i</em> band photometry of classical Cepheid variable stars calibrated against 1,356 Pan-STARRS DR2 reference stars.
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-500 mt-1">&#9656;</span>
+                                <span>Built Python pipelines (<span class="font-mono text-xs">photutils</span>, Fourier cosine template &chi;&sup2; fitting, and 1,000-iteration bootstrap resampling) to derive pulsation periods (1–100 d) and distance moduli (&mu;<sub>g</sub> = 24.68, &mu;<sub>i</sub> = 24.59 mag).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-500 mt-1">&#9656;</span>
+                                <span>Recovered weighted distances of <strong class="text-slate-900 dark:text-white">862.2 &plusmn; 46.9 kpc</strong> (<em>g</em> band) and <strong class="text-slate-900 dark:text-white">828.8 &plusmn; 48.0 kpc</strong> (<em>i</em> band), agreeing closely with the 840.0 kpc HST benchmark.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 font-mono text-xs text-slate-700 dark:text-slate-300">Astropy / Photutils</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 font-mono text-xs text-slate-700 dark:text-slate-300">Bootstrapping</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 font-mono text-xs text-slate-700 dark:text-slate-300">PL Relation</span>
+                        </div>
+                        <a href="ASTR_302___Final_Project.pdf" download="ASTR_302___Final_Project.pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-medium transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            Report PDF
+                        </a>
+                    </div>
+                </article>
+
+               <!-- PHYS 305 Final Project Card -->
+                <article class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-cosmic-900/70 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 transition-all shadow-sm glass-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/20">
+                                PHYS 305 &bull; Final Project
+                            </span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Computational Physics</span>
+                        </div>
+
+                        <h4 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1">
+                            The Solar System Visualized
+                        </h4>
+                        <p class="text-sm font-medium text-purple-600 dark:text-purple-400 mb-4">
+                            Keplerian Orbital Solver &bull; 15,000 BCE – 15,000+ CE
+                        </p>
+
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            Built a 2D animation visualizing the 8 planets and 5 most massive main-belt asteroids (Ceres, Vesta, Pallas, Hygiea, and Interamnia) initialized from NASA/JPL Horizons J2000 ephemeris data via <span class="font-mono text-xs">astroquery</span>.
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-purple-500 mt-1">&#9656;</span>
+                                <span>Replaced expensive long-baseline Verlet integration with Kepler's Equation solved iteratively via the <strong class="text-slate-900 dark:text-white">Newton-Raphson method</strong> for rapid multi-millennia orbital visualization.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-purple-500 mt-1">&#9656;</span>
+                                <span>Benchmarked year 2200 CE outputs against JPL Horizons, quantifying how unmodeled Jovian gravitational perturbations shift asteroid orbital phase while preserving planetary accuracy.</span>
+                            </li>
+                        </ul>
+
+                        <!-- Embedded Animated WebP Preview -->
+                        <div class="mb-6 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white">
+                            <img src="solar_system_fixed.webp" alt="2D animation of the inner and outer Solar System showing 8 planets and 5 major asteroids" class="w-full h-auto block" loading="lazy">
+                            <p class="px-3 py-2 text-[11px] font-mono text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-700 text-center">
+                                Live output: Inner System (left, AU) &amp; Outer System (right, AU)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 font-mono text-xs text-slate-700 dark:text-slate-300">Newton-Raphson</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 font-mono text-xs text-slate-700 dark:text-slate-300">Astroquery / JPL</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 font-mono text-xs text-slate-700 dark:text-slate-300">Python</span>
+                        </div>
+                        <a href="Phys%20305%20presentation.pptx" download="Phys 305 presentation.pptx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-700 dark:text-purple-400 text-xs font-mono font-medium transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            Slides PPTX
+                        </a>
+                    </div>
+                </article>
+        </div>   
     </section>
 
     <!-- Publications & Presentations -->
